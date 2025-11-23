@@ -1,58 +1,158 @@
-# Catálogo de Eventos y Venues (versión sencilla)
+# Catálogo de Eventos y Venues - Arquitectura Hexagonal
 
-Proyecto Spring Boot que guarda eventos y venues en memoria usando listas simples. La idea es practicar una arquitectura muy básica por capas (controller → service → repository) sin configuraciones extra.
+Proyecto Spring Boot refactorizado hacia una **Arquitectura Hexagonal (Ports & Adapters)**, separando el núcleo de negocio de los frameworks externos para lograr independencia tecnológica, mayor mantenibilidad y facilidad de pruebas unitarias.
 
-## Requisitos
-- Java 17 instalado.
-- Maven Wrapper incluido (`mvnw` / `mvnw.cmd`), no hace falta tener Maven global.
+## Arquitectura
 
-## Cómo ejecutar
+El proyecto sigue los principios de la Arquitectura Hexagonal, organizado por **agregados** (Evento y Venue) para una mejor separación de responsabilidades y escalabilidad.
+
+### Estructura de Paquetes Mejorada
+
+```
+com.codeup.catalogo/
+├── dominio/                          # Núcleo de negocio (sin dependencias externas)
+│   ├── evento/                      # Agregado Evento
+│   │   ├── modelo/                  # Entidades de dominio puras
+│   │   │   └── Event.java
+│   │   └── puerto/
+│   │       ├── entrada/             # Puertos de entrada (casos de uso)
+│   │       │   ├── CrearEventoUseCase.java
+│   │       │   ├── ObtenerEventoUseCase.java
+│   │       │   ├── ActualizarEventoUseCase.java
+│   │       │   └── EliminarEventoUseCase.java
+│   │       └── salida/               # Puertos de salida (repositorios)
+│   │           └── EventRepositoryPort.java
+│   ├── venue/                        # Agregado Venue
+│   │   ├── modelo/
+│   │   │   └── Venue.java
+│   │   └── puerto/
+│   │       ├── entrada/
+│   │       │   ├── CrearVenueUseCase.java
+│   │       │   ├── ObtenerVenueUseCase.java
+│   │       │   ├── ActualizarVenueUseCase.java
+│   │       │   └── EliminarVenueUseCase.java
+│   │       └── salida/
+│   │           └── VenueRepositoryPort.java
+│   └── comun/                        # Elementos compartidos del dominio
+│       └── excepcion/
+│           └── DominioExcepcion.java
+│
+├── aplicacion/                       # Capa de aplicación
+│   ├── evento/
+│   │   └── usecase/                  # Implementaciones de casos de uso
+│   │       ├── CrearEventoUseCaseImpl.java
+│   │       ├── ObtenerEventoUseCaseImpl.java
+│   │       ├── ActualizarEventoUseCaseImpl.java
+│   │       └── EliminarEventoUseCaseImpl.java
+│   └── venue/
+│       └── usecase/
+│           ├── CrearVenueUseCaseImpl.java
+│           ├── ObtenerVenueUseCaseImpl.java
+│           ├── ActualizarVenueUseCaseImpl.java
+│           └── EliminarVenueUseCaseImpl.java
+│
+└── infraestructura/                  # Adaptadores y frameworks
+    ├── adaptador/
+    │   ├── entrada/
+    │   │   └── rest/                 # Adaptadores REST (controladores)
+    │   │       ├── EventRestAdapter.java
+    │   │       ├── VenueRestAdapter.java
+    │   │       └── HomeRestAdapter.java
+    │   └── salida/
+    │       └── persistencia/         # Adaptadores de persistencia
+    │           ├── EventJpaAdapter.java
+    │           └── VenueJpaAdapter.java
+    ├── dto/                          # DTOs para transporte de datos
+    │   ├── EventDTO.java
+    │   └── VenueDTO.java
+    ├── mapper/                       # Mappers MapStruct
+    │   ├── EventMapper.java
+    │   └── VenueMapper.java
+    ├── persistencia/                  # Repositorios de persistencia
+    │   ├── InMemoryEventRepository.java
+    │   └── InMemoryVenueRepository.java
+    ├── config/                       # Configuración de Spring
+    │   └── UseCaseConfig.java
+    └── excepcion/                    # Manejo de excepciones HTTP
+        ├── GlobalExceptionHandler.java
+        └── ErrorResponse.java
+```
+
+## Principios de la Arquitectura
+
+### 1. Separación por Agregados
+- **Evento**: Todo lo relacionado con eventos está agrupado en `dominio/evento/` y `aplicacion/evento/`
+- **Venue**: Todo lo relacionado con venues está agrupado en `dominio/venue/` y `aplicacion/venue/`
+- **Común**: Elementos compartidos como excepciones en `dominio/comun/`
+
+### 2. Independencia del Dominio
+- El dominio **NO** tiene dependencias de frameworks (Spring, JPA, etc.)
+- Las entidades de dominio son POJOs puros
+- Las excepciones de dominio son independientes
+
+### 3. Puertos y Adaptadores
+- **Puertos de Entrada**: Interfaces que definen los casos de uso (`dominio/*/puerto/entrada/`)
+- **Puertos de Salida**: Interfaces que definen las dependencias (`dominio/*/puerto/salida/`)
+- **Adaptadores de Entrada**: Implementaciones REST (`infraestructura/adaptador/entrada/rest/`)
+- **Adaptadores de Salida**: Implementaciones de persistencia (`infraestructura/adaptador/salida/persistencia/`)
+
+### 4. Mapeo con MapStruct
+- Conversión automática entre modelos de dominio y DTOs
+- Separación clara entre la representación interna (dominio) y externa (DTOs)
+
+## Tecnologías Utilizadas
+
+- **Spring Boot 3.5.7**: Framework de aplicación
+- **MapStruct 1.5.5**: Mapeo entre objetos
+- **SpringDoc OpenAPI 2.7.0**: Documentación de API (Swagger)
+- **Java 17**: Lenguaje de programación
+- **Maven**: Gestión de dependencias
+
+## Endpoints de la API
+
+### Eventos
+- `POST /events` - Crear un evento
+- `GET /events` - Listar todos los eventos
+- `GET /events/{id}` - Obtener un evento por ID
+- `PUT /events/{id}` - Actualizar un evento
+- `DELETE /events/{id}` - Eliminar un evento
+
+### Venues
+- `POST /venues` - Crear un venue
+- `GET /venues` - Listar todos los venues
+- `GET /venues/{id}` - Obtener un venue por ID
+- `PUT /venues/{id}` - Actualizar un venue
+- `DELETE /venues/{id}` - Eliminar un venue
+
+## Documentación Swagger
+
+Una vez que la aplicación esté ejecutándose, puedes acceder a:
+
+- **Swagger UI**: http://localhost:8080/swagger-ui.html
+- **OpenAPI JSON**: http://localhost:8080/v3/api-docs
+
+## Ejecución
+
 ```bash
-# Windows (PowerShell o CMD)
-.\mvnw.cmd spring-boot:run
+# Compilar el proyecto
+./mvnw clean compile
 
-# Linux / macOS
+# Ejecutar la aplicación
 ./mvnw spring-boot:run
 ```
-El servidor queda escuchando en `http://localhost:8080`.
 
-## Documentación con Swagger
+## Ventajas de esta Arquitectura
 
-El proyecto incluye documentación automática de la API usando Swagger/OpenAPI. Una vez que la aplicación esté ejecutándose, puedes acceder a:
+1. **Independencia Tecnológica**: El dominio puede funcionar sin Spring, JPA u otros frameworks
+2. **Testabilidad**: Fácil crear tests unitarios sin necesidad de base de datos o contexto de Spring
+3. **Mantenibilidad**: Separación clara de responsabilidades por agregados
+4. **Escalabilidad**: Fácil agregar nuevos agregados sin afectar los existentes
+5. **Flexibilidad**: Cambiar la tecnología de persistencia o presentación sin afectar el dominio
 
-- **Interfaz de Swagger UI**: 
-  - `http://localhost:8080/swagger-ui.html` (ruta principal)
-  - `http://localhost:8080/swagger-ui/index.html` (ruta alternativa)
-- **Documentación OpenAPI (JSON)**: `http://localhost:8080/v3/api-docs`
+## Próximos Pasos
 
-Desde Swagger UI podrás:
-- Ver todos los endpoints disponibles
-- Probar los endpoints directamente desde el navegador
-- Ver los modelos de datos (DTOs)
-- Ver ejemplos de requests y responses
-
-**Nota**: Si aparece el error "failed to load API definition", asegúrate de que la aplicación esté completamente iniciada y prueba acceder directamente a `http://localhost:8080/v3/api-docs` para verificar que la documentación JSON se genera correctamente.
-
-## Capas del proyecto
-- `dto/`: clases simples para transportar los datos de eventos y venues.
-- `controller/`: expone los endpoints REST.
-- `service/`: contiene reglas básicas como validar nombres vacíos.
-- `repository/`: guarda los datos en listas en memoria y genera IDs incrementales.
-
-## Endpoints disponibles
-| Método | Ruta | Descripción |
-|--------|------|-------------|
-| POST   | `/events` | Crea un evento (requiere un `venueId` existente). |
-| GET    | `/events` | Lista todos los eventos. |
-| GET    | `/events/{id}` | Busca un evento por su ID. |
-| PUT    | `/events/{id}` | Actualiza un evento existente. |
-| DELETE | `/events/{id}` | Elimina un evento. |
-| POST   | `/venues` | Crea un venue. |
-| GET    | `/venues` | Lista todos los venues. |
-| GET    | `/venues/{id}` | Busca un venue por su ID. |
-| PUT    | `/venues/{id}` | Actualiza un venue. |
-| DELETE | `/venues/{id}` | Elimina un venue. |
-
-## Notas
-- El perfil `dev` se activa por defecto (ver `application.properties`). También existe `application-test.properties` para futuras pruebas.
-- Si reinicias la aplicación, los datos se pierden porque todo está en memoria.
+- [ ] Agregar tests unitarios para casos de uso
+- [ ] Agregar tests de integración para adaptadores
+- [ ] Implementar persistencia con JPA real (reemplazar InMemory)
+- [ ] Agregar validaciones más robustas
+- [ ] Implementar paginación y filtros avanzados
