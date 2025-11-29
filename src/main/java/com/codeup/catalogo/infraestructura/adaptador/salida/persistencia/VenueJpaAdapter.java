@@ -2,9 +2,10 @@ package com.codeup.catalogo.infraestructura.adaptador.salida.persistencia;
 
 import com.codeup.catalogo.dominio.venue.modelo.Venue;
 import com.codeup.catalogo.dominio.venue.puerto.salida.VenueRepositoryPort;
-import com.codeup.catalogo.infraestructura.mapper.VenueMapper;
-import com.codeup.catalogo.infraestructura.persistencia.InMemoryVenueRepository;
-import org.springframework.context.annotation.Profile;
+import com.codeup.catalogo.infraestructura.mapper.VenueEntityMapper;
+import com.codeup.catalogo.infraestructura.persistencia.entity.VenueEntity;
+import com.codeup.catalogo.infraestructura.persistencia.repository.VenueJpaRepository;
+import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -12,49 +13,49 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 /**
- * Adaptador de salida para persistencia de Venue.
- * Implementa VenueRepositoryPort usando el repositorio en memoria.
+ * Adaptador de salida para persistencia de Venue usando JPA.
+ * Implementa VenueRepositoryPort usando repositorios JPA.
  */
 @Component
-@Profile({"dev", "test"})
+@Primary
 public class VenueJpaAdapter implements VenueRepositoryPort {
     
-    private final InMemoryVenueRepository inMemoryVenueRepository;
-    private final VenueMapper venueMapper;
+    private final VenueJpaRepository venueJpaRepository;
+    private final VenueEntityMapper venueEntityMapper;
     
-    public VenueJpaAdapter(InMemoryVenueRepository inMemoryVenueRepository, VenueMapper venueMapper) {
-        this.inMemoryVenueRepository = inMemoryVenueRepository;
-        this.venueMapper = venueMapper;
+    public VenueJpaAdapter(VenueJpaRepository venueJpaRepository, VenueEntityMapper venueEntityMapper) {
+        this.venueJpaRepository = venueJpaRepository;
+        this.venueEntityMapper = venueEntityMapper;
     }
     
     @Override
     public List<Venue> findAll() {
-        return inMemoryVenueRepository.findAll().stream()
-                .map(venueMapper::toDomain)
+        return venueJpaRepository.findAll().stream()
+                .map(venueEntityMapper::toDomain)
                 .collect(Collectors.toList());
     }
     
     @Override
     public Optional<Venue> findById(Long id) {
-        return inMemoryVenueRepository.findById(id)
-                .map(venueMapper::toDomain);
+        return venueJpaRepository.findById(id)
+                .map(venueEntityMapper::toDomain);
     }
     
     @Override
     public Venue save(Venue venue) {
-        var venueDTO = venueMapper.toDTO(venue);
-        var savedDTO = inMemoryVenueRepository.save(venueDTO);
-        return venueMapper.toDomain(savedDTO);
+        VenueEntity entity = venueEntityMapper.toEntity(venue);
+        VenueEntity savedEntity = venueJpaRepository.save(entity);
+        return venueEntityMapper.toDomain(savedEntity);
     }
     
     @Override
     public void deleteById(Long id) {
-        inMemoryVenueRepository.deleteById(id);
+        venueJpaRepository.deleteById(id);
     }
     
     @Override
     public boolean existsById(Long id) {
-        return inMemoryVenueRepository.existsById(id);
+        return venueJpaRepository.existsById(id);
     }
 }
 

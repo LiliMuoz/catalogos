@@ -4,10 +4,13 @@ import com.codeup.catalogo.dominio.comun.excepcion.DominioExcepcion;
 import com.codeup.catalogo.dominio.venue.modelo.Venue;
 import com.codeup.catalogo.dominio.venue.puerto.entrada.ActualizarVenueUseCase;
 import com.codeup.catalogo.dominio.venue.puerto.salida.VenueRepositoryPort;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * Implementación del caso de uso para actualizar un venue.
  */
+@Transactional(propagation = Propagation.REQUIRED)
 public class ActualizarVenueUseCaseImpl implements ActualizarVenueUseCase {
     
     private final VenueRepositoryPort venueRepositoryPort;

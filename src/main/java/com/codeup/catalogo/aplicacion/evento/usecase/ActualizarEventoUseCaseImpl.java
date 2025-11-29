@@ -5,10 +5,13 @@ import com.codeup.catalogo.dominio.evento.modelo.Event;
 import com.codeup.catalogo.dominio.evento.puerto.entrada.ActualizarEventoUseCase;
 import com.codeup.catalogo.dominio.evento.puerto.salida.EventRepositoryPort;
 import com.codeup.catalogo.dominio.venue.puerto.salida.VenueRepositoryPort;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * Implementación del caso de uso para actualizar un evento.
  */
+@Transactional(propagation = Propagation.REQUIRED)
 public class ActualizarEventoUseCaseImpl implements ActualizarEventoUseCase {
     
     private final EventRepositoryPort eventRepositoryPort;
