@@ -7,9 +7,12 @@ import com.codeup.catalogo.dominio.evento.puerto.entrada.CrearEventoUseCase;
 import com.codeup.catalogo.dominio.evento.puerto.entrada.EliminarEventoUseCase;
 import com.codeup.catalogo.dominio.evento.puerto.entrada.ObtenerEventoUseCase;
 import com.codeup.catalogo.infraestructura.dto.EventDTO;
+import com.codeup.catalogo.infraestructura.dto.EventRequestDTO;
 import com.codeup.catalogo.infraestructura.mapper.EventMapper;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -43,8 +46,11 @@ public class EventRestAdapter {
     }
     
     @PostMapping
-    public ResponseEntity<EventDTO> createEvent(@RequestBody EventDTO request) {
-        Event event = eventMapper.toDomain(request);
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<EventDTO> createEvent(@Valid @RequestBody EventRequestDTO request) {
+        EventDTO eventDTO = new EventDTO(null, request.getName(), request.getDescription(), 
+                request.getVenueId(), request.getScheduledAt());
+        Event event = eventMapper.toDomain(eventDTO);
         Event created = crearEventoUseCase.ejecutar(event);
         EventDTO createdDTO = eventMapper.toDTO(created);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdDTO);
@@ -68,14 +74,18 @@ public class EventRestAdapter {
     }
     
     @PutMapping("/{id}")
-    public ResponseEntity<EventDTO> updateEvent(@PathVariable Long id, @RequestBody EventDTO request) {
-        Event event = eventMapper.toDomain(request);
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<EventDTO> updateEvent(@PathVariable Long id, @Valid @RequestBody EventRequestDTO request) {
+        EventDTO eventDTO = new EventDTO(id, request.getName(), request.getDescription(), 
+                request.getVenueId(), request.getScheduledAt());
+        Event event = eventMapper.toDomain(eventDTO);
         Event updated = actualizarEventoUseCase.ejecutar(id, event);
         EventDTO updatedDTO = eventMapper.toDTO(updated);
         return ResponseEntity.ok(updatedDTO);
     }
     
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> deleteEvent(@PathVariable Long id) {
         eliminarEventoUseCase.ejecutar(id);
         return ResponseEntity.noContent().build();

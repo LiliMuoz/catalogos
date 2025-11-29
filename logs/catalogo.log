@@ -1,0 +1,258 @@
+2025-11-29 13:47:49.723 [main] INFO  [c.c.catalogo.CatalogoApplication] - Starting CatalogoApplication using Java 17.0.17 with PID 40168 (C:\Users\jesus\OneDrive\Documents\RIWI\SpringBoot\catalogo\catalogo\target\classes started by jesus in C:\Users\jesus\OneDrive\Documents\RIWI\SpringBoot\catalogo\catalogo) [traceId=]
+2025-11-29 13:47:49.728 [main] INFO  [c.c.catalogo.CatalogoApplication] - The following 1 profile is active: "dev" [traceId=]
+2025-11-29 13:47:56.836 [main] INFO  [o.s.d.r.c.RepositoryConfigurationDelegate] - Bootstrapping Spring Data JPA repositories in DEFAULT mode. [traceId=]
+2025-11-29 13:47:57.128 [main] INFO  [o.s.d.r.c.RepositoryConfigurationDelegate] - Finished Spring Data repository scanning in 265 ms. Found 5 JPA repository interfaces. [traceId=]
+2025-11-29 13:47:58.932 [main] INFO  [o.s.b.w.e.tomcat.TomcatWebServer] - Tomcat initialized with port 8080 (http) [traceId=]
+2025-11-29 13:47:58.966 [main] INFO  [o.a.catalina.core.StandardService] - Starting service [Tomcat] [traceId=]
+2025-11-29 13:47:58.966 [main] INFO  [o.a.catalina.core.StandardEngine] - Starting Servlet engine: [Apache Tomcat/10.1.48] [traceId=]
+2025-11-29 13:47:59.159 [main] INFO  [o.a.c.c.C.[Tomcat].[localhost].[/]] - Initializing Spring embedded WebApplicationContext [traceId=]
+2025-11-29 13:47:59.161 [main] INFO  [o.s.b.w.s.c.ServletWebServerApplicationContext] - Root WebApplicationContext: initialization completed in 9298 ms [traceId=]
+2025-11-29 13:47:59.817 [main] INFO  [com.zaxxer.hikari.HikariDataSource] - HikariPool-1 - Starting... [traceId=]
+2025-11-29 13:48:00.630 [main] INFO  [com.zaxxer.hikari.pool.HikariPool] - HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:catalogo user=SA [traceId=]
+2025-11-29 13:48:00.636 [main] INFO  [com.zaxxer.hikari.HikariDataSource] - HikariPool-1 - Start completed. [traceId=]
+2025-11-29 13:48:00.989 [main] INFO  [org.flywaydb.core.FlywayExecutor] - Database: jdbc:h2:mem:catalogo (H2 2.3) [traceId=]
+2025-11-29 13:48:01.309 [main] INFO  [o.f.c.i.s.JdbcTableSchemaHistory] - Schema history table "PUBLIC"."flyway_schema_history" does not exist yet [traceId=]
+2025-11-29 13:48:01.312 [main] INFO  [o.f.core.internal.command.DbValidate] - Successfully validated 4 migrations (execution time 00:00.292s) [traceId=]
+2025-11-29 13:48:01.339 [main] INFO  [org.flywaydb.core.Flyway] - All configured schemas are empty; baseline operation skipped. A baseline or migration script with a lower version than the baseline version may execute if available. Check the Schemas parameter if this is not intended. [traceId=]
+2025-11-29 13:48:01.342 [main] INFO  [o.f.c.i.s.JdbcTableSchemaHistory] - Creating Schema History table "PUBLIC"."flyway_schema_history" ... [traceId=]
+2025-11-29 13:48:01.406 [main] INFO  [o.f.core.internal.command.DbMigrate] - Current version of schema "PUBLIC": << Empty Schema >> [traceId=]
+2025-11-29 13:48:01.419 [main] INFO  [o.f.core.internal.command.DbMigrate] - Migrating schema "PUBLIC" to version "1 - init" [traceId=]
+2025-11-29 13:48:01.532 [main] INFO  [o.f.core.internal.command.DbMigrate] - Migrating schema "PUBLIC" to version "2 - relaciones" [traceId=]
+2025-11-29 13:48:01.604 [main] INFO  [o.f.core.internal.command.DbMigrate] - Migrating schema "PUBLIC" to version "3 - ajustes" [traceId=]
+2025-11-29 13:48:01.613 [main] INFO  [o.f.core.internal.command.DbMigrate] - Migrating schema "PUBLIC" to version "4 - usuarios y roles" [traceId=]
+2025-11-29 13:48:01.854 [main] INFO  [o.f.core.internal.command.DbMigrate] - Successfully applied 4 migrations to schema "PUBLIC", now at version v4 (execution time 00:00.111s) [traceId=]
+2025-11-29 13:48:03.919 [main] INFO  [o.s.o.j.p.SpringPersistenceUnitInfo] - No LoadTimeWeaver setup: ignoring JPA class transformer [traceId=]
+2025-11-29 13:48:04.033 [main] WARN  [org.hibernate.orm.deprecation] - HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default) [traceId=]
+2025-11-29 13:48:05.586 [main] INFO  [o.s.o.j.LocalContainerEntityManagerFactoryBean] - Initialized JPA EntityManagerFactory for persistence unit 'default' [traceId=]
+2025-11-29 13:48:06.465 [main] INFO  [o.s.d.j.r.query.QueryEnhancerFactory] - Hibernate is in classpath; If applicable, HQL parser will be used. [traceId=]
+2025-11-29 13:48:09.010 [main] WARN  [o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration] - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning [traceId=]
+2025-11-29 13:48:09.520 [main] INFO  [o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer] - Global AuthenticationManager configured with UserDetailsService bean with name customUserDetailsService [traceId=]
+2025-11-29 13:48:09.717 [main] WARN  [o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext] - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration': Unsatisfied dependency expressed through method 'setFilterChains' parameter 0: Error creating bean with name 'securityFilterChain' defined in class path resource [com/codeup/catalogo/infraestructura/config/SecurityConfig.class]: Failed to instantiate [org.springframework.security.web.SecurityFilterChain]: Factory method 'securityFilterChain' threw exception with message: The Filter class com.codeup.catalogo.infraestructura.seguridad.JwtAuthenticationFilter does not have a registered order [traceId=]
+2025-11-29 13:48:09.720 [main] INFO  [o.s.o.j.LocalContainerEntityManagerFactoryBean] - Closing JPA EntityManagerFactory for persistence unit 'default' [traceId=]
+2025-11-29 13:48:09.726 [main] INFO  [com.zaxxer.hikari.HikariDataSource] - HikariPool-1 - Shutdown initiated... [traceId=]
+2025-11-29 13:48:09.732 [main] INFO  [com.zaxxer.hikari.HikariDataSource] - HikariPool-1 - Shutdown completed. [traceId=]
+2025-11-29 13:48:09.737 [main] INFO  [o.a.catalina.core.StandardService] - Stopping service [Tomcat] [traceId=]
+2025-11-29 13:48:09.766 [main] INFO  [o.s.b.a.l.ConditionEvaluationReportLogger] - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled. [traceId=]
+2025-11-29 13:48:09.810 [main] ERROR [o.s.boot.SpringApplication] - Application run failed [traceId=]
+org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration': Unsatisfied dependency expressed through method 'setFilterChains' parameter 0: Error creating bean with name 'securityFilterChain' defined in class path resource [com/codeup/catalogo/infraestructura/config/SecurityConfig.class]: Failed to instantiate [org.springframework.security.web.SecurityFilterChain]: Factory method 'securityFilterChain' threw exception with message: The Filter class com.codeup.catalogo.infraestructura.seguridad.JwtAuthenticationFilter does not have a registered order
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredMethodElement.resolveMethodArguments(AutowiredAnnotationBeanPostProcessor.java:896)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredMethodElement.inject(AutowiredAnnotationBeanPostProcessor.java:849)
+	at org.springframework.beans.factory.annotation.InjectionMetadata.inject(InjectionMetadata.java:146)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:509)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1459)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:606)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:202)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.instantiateSingleton(DefaultListableBeanFactory.java:1228)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingleton(DefaultListableBeanFactory.java:1194)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:1130)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:990)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350)
+	at com.codeup.catalogo.CatalogoApplication.main(CatalogoApplication.java:10)
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'securityFilterChain' defined in class path resource [com/codeup/catalogo/infraestructura/config/SecurityConfig.class]: Failed to instantiate [org.springframework.security.web.SecurityFilterChain]: Factory method 'securityFilterChain' threw exception with message: The Filter class com.codeup.catalogo.infraestructura.seguridad.JwtAuthenticationFilter does not have a registered order
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:657)
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:645)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1375)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1205)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:569)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:202)
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:254)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.addCandidateEntry(DefaultListableBeanFactory.java:2021)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.findAutowireCandidates(DefaultListableBeanFactory.java:1985)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveMultipleBeanCollection(DefaultListableBeanFactory.java:1875)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveMultipleBeans(DefaultListableBeanFactory.java:1843)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1719)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1653)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredMethodElement.resolveMethodArguments(AutowiredAnnotationBeanPostProcessor.java:888)
+	... 22 common frames omitted
+Caused by: org.springframework.beans.BeanInstantiationException: Failed to instantiate [org.springframework.security.web.SecurityFilterChain]: Factory method 'securityFilterChain' threw exception with message: The Filter class com.codeup.catalogo.infraestructura.seguridad.JwtAuthenticationFilter does not have a registered order
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.lambda$instantiate$0(SimpleInstantiationStrategy.java:200)
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiateWithFactoryMethod(SimpleInstantiationStrategy.java:89)
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:169)
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:653)
+	... 39 common frames omitted
+Caused by: java.lang.IllegalArgumentException: The Filter class com.codeup.catalogo.infraestructura.seguridad.JwtAuthenticationFilter does not have a registered order
+	at org.springframework.security.config.annotation.web.builders.HttpSecurity.addFilterAtOffsetOf(HttpSecurity.java:3406)
+	at org.springframework.security.config.annotation.web.builders.HttpSecurity.addFilterBefore(HttpSecurity.java:3399)
+	at com.codeup.catalogo.infraestructura.config.SecurityConfig.securityFilterChain(SecurityConfig.java:61)
+	at com.codeup.catalogo.infraestructura.config.SecurityConfig$$SpringCGLIB$$0.CGLIB$securityFilterChain$1(<generated>)
+	at com.codeup.catalogo.infraestructura.config.SecurityConfig$$SpringCGLIB$$FastClass$$1.invoke(<generated>)
+	at org.springframework.cglib.proxy.MethodProxy.invokeSuper(MethodProxy.java:258)
+	at org.springframework.context.annotation.ConfigurationClassEnhancer$BeanMethodInterceptor.intercept(ConfigurationClassEnhancer.java:400)
+	at com.codeup.catalogo.infraestructura.config.SecurityConfig$$SpringCGLIB$$0.securityFilterChain(<generated>)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.lambda$instantiate$0(SimpleInstantiationStrategy.java:172)
+	... 42 common frames omitted
+2025-11-29 13:49:51.967 [main] INFO  [c.c.catalogo.CatalogoApplication] - Starting CatalogoApplication using Java 17.0.17 with PID 26580 (C:\Users\jesus\OneDrive\Documents\RIWI\SpringBoot\catalogo\catalogo\target\classes started by jesus in C:\Users\jesus\OneDrive\Documents\RIWI\SpringBoot\catalogo\catalogo) [traceId=]
+2025-11-29 13:49:51.973 [main] INFO  [c.c.catalogo.CatalogoApplication] - The following 1 profile is active: "dev" [traceId=]
+2025-11-29 13:49:59.619 [main] INFO  [o.s.d.r.c.RepositoryConfigurationDelegate] - Bootstrapping Spring Data JPA repositories in DEFAULT mode. [traceId=]
+2025-11-29 13:50:00.118 [main] INFO  [o.s.d.r.c.RepositoryConfigurationDelegate] - Finished Spring Data repository scanning in 455 ms. Found 5 JPA repository interfaces. [traceId=]
+2025-11-29 13:50:02.879 [main] INFO  [o.s.b.w.e.tomcat.TomcatWebServer] - Tomcat initialized with port 8080 (http) [traceId=]
+2025-11-29 13:50:02.919 [main] INFO  [o.a.catalina.core.StandardService] - Starting service [Tomcat] [traceId=]
+2025-11-29 13:50:02.920 [main] INFO  [o.a.catalina.core.StandardEngine] - Starting Servlet engine: [Apache Tomcat/10.1.48] [traceId=]
+2025-11-29 13:50:03.156 [main] INFO  [o.a.c.c.C.[Tomcat].[localhost].[/]] - Initializing Spring embedded WebApplicationContext [traceId=]
+2025-11-29 13:50:03.160 [main] INFO  [o.s.b.w.s.c.ServletWebServerApplicationContext] - Root WebApplicationContext: initialization completed in 11019 ms [traceId=]
+2025-11-29 13:50:03.926 [main] INFO  [com.zaxxer.hikari.HikariDataSource] - HikariPool-1 - Starting... [traceId=]
+2025-11-29 13:50:07.843 [main] INFO  [com.zaxxer.hikari.pool.HikariPool] - HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:catalogo user=SA [traceId=]
+2025-11-29 13:50:07.846 [main] INFO  [com.zaxxer.hikari.HikariDataSource] - HikariPool-1 - Start completed. [traceId=]
+2025-11-29 13:50:07.933 [main] INFO  [org.flywaydb.core.FlywayExecutor] - Database: jdbc:h2:mem:catalogo (H2 2.3) [traceId=]
+2025-11-29 13:50:08.003 [main] INFO  [o.f.c.i.s.JdbcTableSchemaHistory] - Schema history table "PUBLIC"."flyway_schema_history" does not exist yet [traceId=]
+2025-11-29 13:50:08.009 [main] INFO  [o.f.core.internal.command.DbValidate] - Successfully validated 4 migrations (execution time 00:00.039s) [traceId=]
+2025-11-29 13:50:08.020 [main] INFO  [org.flywaydb.core.Flyway] - All configured schemas are empty; baseline operation skipped. A baseline or migration script with a lower version than the baseline version may execute if available. Check the Schemas parameter if this is not intended. [traceId=]
+2025-11-29 13:50:08.024 [main] INFO  [o.f.c.i.s.JdbcTableSchemaHistory] - Creating Schema History table "PUBLIC"."flyway_schema_history" ... [traceId=]
+2025-11-29 13:50:08.124 [main] INFO  [o.f.core.internal.command.DbMigrate] - Current version of schema "PUBLIC": << Empty Schema >> [traceId=]
+2025-11-29 13:50:08.136 [main] INFO  [o.f.core.internal.command.DbMigrate] - Migrating schema "PUBLIC" to version "1 - init" [traceId=]
+2025-11-29 13:50:08.178 [main] INFO  [o.f.core.internal.command.DbMigrate] - Migrating schema "PUBLIC" to version "2 - relaciones" [traceId=]
+2025-11-29 13:50:08.202 [main] INFO  [o.f.core.internal.command.DbMigrate] - Migrating schema "PUBLIC" to version "3 - ajustes" [traceId=]
+2025-11-29 13:50:08.209 [main] INFO  [o.f.core.internal.command.DbMigrate] - Migrating schema "PUBLIC" to version "4 - usuarios y roles" [traceId=]
+2025-11-29 13:50:08.233 [main] INFO  [o.f.core.internal.command.DbMigrate] - Successfully applied 4 migrations to schema "PUBLIC", now at version v4 (execution time 00:00.039s) [traceId=]
+2025-11-29 13:50:09.455 [main] INFO  [o.s.o.j.p.SpringPersistenceUnitInfo] - No LoadTimeWeaver setup: ignoring JPA class transformer [traceId=]
+2025-11-29 13:50:09.580 [main] WARN  [org.hibernate.orm.deprecation] - HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default) [traceId=]
+2025-11-29 13:50:13.373 [main] INFO  [o.s.o.j.LocalContainerEntityManagerFactoryBean] - Initialized JPA EntityManagerFactory for persistence unit 'default' [traceId=]
+2025-11-29 13:50:14.190 [main] INFO  [o.s.d.j.r.query.QueryEnhancerFactory] - Hibernate is in classpath; If applicable, HQL parser will be used. [traceId=]
+2025-11-29 13:50:15.418 [main] WARN  [o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration] - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning [traceId=]
+2025-11-29 13:50:15.898 [main] INFO  [o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer] - Global AuthenticationManager configured with UserDetailsService bean with name customUserDetailsService [traceId=]
+2025-11-29 13:50:16.073 [main] WARN  [o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext] - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration': Unsatisfied dependency expressed through method 'setFilterChains' parameter 0: Error creating bean with name 'securityFilterChain' defined in class path resource [com/codeup/catalogo/infraestructura/config/SecurityConfig.class]: Failed to instantiate [org.springframework.security.web.SecurityFilterChain]: Factory method 'securityFilterChain' threw exception with message: The Filter class com.codeup.catalogo.infraestructura.seguridad.JwtAuthenticationFilter does not have a registered order [traceId=]
+2025-11-29 13:50:16.076 [main] INFO  [o.s.o.j.LocalContainerEntityManagerFactoryBean] - Closing JPA EntityManagerFactory for persistence unit 'default' [traceId=]
+2025-11-29 13:50:16.081 [main] INFO  [com.zaxxer.hikari.HikariDataSource] - HikariPool-1 - Shutdown initiated... [traceId=]
+2025-11-29 13:50:16.089 [main] INFO  [com.zaxxer.hikari.HikariDataSource] - HikariPool-1 - Shutdown completed. [traceId=]
+2025-11-29 13:50:16.093 [main] INFO  [o.a.catalina.core.StandardService] - Stopping service [Tomcat] [traceId=]
+2025-11-29 13:50:16.121 [main] INFO  [o.s.b.a.l.ConditionEvaluationReportLogger] - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled. [traceId=]
+2025-11-29 13:50:16.181 [main] ERROR [o.s.boot.SpringApplication] - Application run failed [traceId=]
+org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration': Unsatisfied dependency expressed through method 'setFilterChains' parameter 0: Error creating bean with name 'securityFilterChain' defined in class path resource [com/codeup/catalogo/infraestructura/config/SecurityConfig.class]: Failed to instantiate [org.springframework.security.web.SecurityFilterChain]: Factory method 'securityFilterChain' threw exception with message: The Filter class com.codeup.catalogo.infraestructura.seguridad.JwtAuthenticationFilter does not have a registered order
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredMethodElement.resolveMethodArguments(AutowiredAnnotationBeanPostProcessor.java:896)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredMethodElement.inject(AutowiredAnnotationBeanPostProcessor.java:849)
+	at org.springframework.beans.factory.annotation.InjectionMetadata.inject(InjectionMetadata.java:146)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:509)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1459)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:606)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:202)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.instantiateSingleton(DefaultListableBeanFactory.java:1228)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingleton(DefaultListableBeanFactory.java:1194)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:1130)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:990)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350)
+	at com.codeup.catalogo.CatalogoApplication.main(CatalogoApplication.java:10)
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'securityFilterChain' defined in class path resource [com/codeup/catalogo/infraestructura/config/SecurityConfig.class]: Failed to instantiate [org.springframework.security.web.SecurityFilterChain]: Factory method 'securityFilterChain' threw exception with message: The Filter class com.codeup.catalogo.infraestructura.seguridad.JwtAuthenticationFilter does not have a registered order
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:657)
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:645)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1375)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1205)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:569)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:202)
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:254)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.addCandidateEntry(DefaultListableBeanFactory.java:2021)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.findAutowireCandidates(DefaultListableBeanFactory.java:1985)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveMultipleBeanCollection(DefaultListableBeanFactory.java:1875)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveMultipleBeans(DefaultListableBeanFactory.java:1843)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1719)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1653)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredMethodElement.resolveMethodArguments(AutowiredAnnotationBeanPostProcessor.java:888)
+	... 22 common frames omitted
+Caused by: org.springframework.beans.BeanInstantiationException: Failed to instantiate [org.springframework.security.web.SecurityFilterChain]: Factory method 'securityFilterChain' threw exception with message: The Filter class com.codeup.catalogo.infraestructura.seguridad.JwtAuthenticationFilter does not have a registered order
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.lambda$instantiate$0(SimpleInstantiationStrategy.java:200)
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiateWithFactoryMethod(SimpleInstantiationStrategy.java:89)
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:169)
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:653)
+	... 39 common frames omitted
+Caused by: java.lang.IllegalArgumentException: The Filter class com.codeup.catalogo.infraestructura.seguridad.JwtAuthenticationFilter does not have a registered order
+	at org.springframework.security.config.annotation.web.builders.HttpSecurity.addFilterAtOffsetOf(HttpSecurity.java:3406)
+	at org.springframework.security.config.annotation.web.builders.HttpSecurity.addFilterBefore(HttpSecurity.java:3399)
+	at com.codeup.catalogo.infraestructura.config.SecurityConfig.securityFilterChain(SecurityConfig.java:61)
+	at com.codeup.catalogo.infraestructura.config.SecurityConfig$$SpringCGLIB$$0.CGLIB$securityFilterChain$1(<generated>)
+	at com.codeup.catalogo.infraestructura.config.SecurityConfig$$SpringCGLIB$$FastClass$$1.invoke(<generated>)
+	at org.springframework.cglib.proxy.MethodProxy.invokeSuper(MethodProxy.java:258)
+	at org.springframework.context.annotation.ConfigurationClassEnhancer$BeanMethodInterceptor.intercept(ConfigurationClassEnhancer.java:400)
+	at com.codeup.catalogo.infraestructura.config.SecurityConfig$$SpringCGLIB$$0.securityFilterChain(<generated>)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.lambda$instantiate$0(SimpleInstantiationStrategy.java:172)
+	... 42 common frames omitted
+2025-11-29 13:52:35.748 [main] INFO  [c.c.catalogo.CatalogoApplication] - Starting CatalogoApplication using Java 17.0.17 with PID 31424 (C:\Users\jesus\OneDrive\Documents\RIWI\SpringBoot\catalogo\catalogo\target\classes started by jesus in C:\Users\jesus\OneDrive\Documents\RIWI\SpringBoot\catalogo\catalogo) [traceId=]
+2025-11-29 13:52:35.754 [main] INFO  [c.c.catalogo.CatalogoApplication] - The following 1 profile is active: "dev" [traceId=]
+2025-11-29 13:52:37.901 [main] INFO  [o.s.d.r.c.RepositoryConfigurationDelegate] - Bootstrapping Spring Data JPA repositories in DEFAULT mode. [traceId=]
+2025-11-29 13:52:38.208 [main] INFO  [o.s.d.r.c.RepositoryConfigurationDelegate] - Finished Spring Data repository scanning in 285 ms. Found 5 JPA repository interfaces. [traceId=]
+2025-11-29 13:52:39.941 [main] INFO  [o.s.b.w.e.tomcat.TomcatWebServer] - Tomcat initialized with port 8080 (http) [traceId=]
+2025-11-29 13:52:39.977 [main] INFO  [o.a.catalina.core.StandardService] - Starting service [Tomcat] [traceId=]
+2025-11-29 13:52:39.978 [main] INFO  [o.a.catalina.core.StandardEngine] - Starting Servlet engine: [Apache Tomcat/10.1.48] [traceId=]
+2025-11-29 13:52:40.213 [main] INFO  [o.a.c.c.C.[Tomcat].[localhost].[/]] - Initializing Spring embedded WebApplicationContext [traceId=]
+2025-11-29 13:52:40.214 [main] INFO  [o.s.b.w.s.c.ServletWebServerApplicationContext] - Root WebApplicationContext: initialization completed in 4339 ms [traceId=]
+2025-11-29 13:52:40.767 [main] INFO  [com.zaxxer.hikari.HikariDataSource] - HikariPool-1 - Starting... [traceId=]
+2025-11-29 13:52:41.275 [main] INFO  [com.zaxxer.hikari.pool.HikariPool] - HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:catalogo user=SA [traceId=]
+2025-11-29 13:52:41.279 [main] INFO  [com.zaxxer.hikari.HikariDataSource] - HikariPool-1 - Start completed. [traceId=]
+2025-11-29 13:52:41.388 [main] INFO  [org.flywaydb.core.FlywayExecutor] - Database: jdbc:h2:mem:catalogo (H2 2.3) [traceId=]
+2025-11-29 13:52:41.459 [main] INFO  [o.f.c.i.s.JdbcTableSchemaHistory] - Schema history table "PUBLIC"."flyway_schema_history" does not exist yet [traceId=]
+2025-11-29 13:52:41.466 [main] INFO  [o.f.core.internal.command.DbValidate] - Successfully validated 4 migrations (execution time 00:00.038s) [traceId=]
+2025-11-29 13:52:41.481 [main] INFO  [org.flywaydb.core.Flyway] - All configured schemas are empty; baseline operation skipped. A baseline or migration script with a lower version than the baseline version may execute if available. Check the Schemas parameter if this is not intended. [traceId=]
+2025-11-29 13:52:41.488 [main] INFO  [o.f.c.i.s.JdbcTableSchemaHistory] - Creating Schema History table "PUBLIC"."flyway_schema_history" ... [traceId=]
+2025-11-29 13:52:41.578 [main] INFO  [o.f.core.internal.command.DbMigrate] - Current version of schema "PUBLIC": << Empty Schema >> [traceId=]
+2025-11-29 13:52:41.592 [main] INFO  [o.f.core.internal.command.DbMigrate] - Migrating schema "PUBLIC" to version "1 - init" [traceId=]
+2025-11-29 13:52:41.632 [main] INFO  [o.f.core.internal.command.DbMigrate] - Migrating schema "PUBLIC" to version "2 - relaciones" [traceId=]
+2025-11-29 13:52:41.672 [main] INFO  [o.f.core.internal.command.DbMigrate] - Migrating schema "PUBLIC" to version "3 - ajustes" [traceId=]
+2025-11-29 13:52:41.686 [main] INFO  [o.f.core.internal.command.DbMigrate] - Migrating schema "PUBLIC" to version "4 - usuarios y roles" [traceId=]
+2025-11-29 13:52:41.724 [main] INFO  [o.f.core.internal.command.DbMigrate] - Successfully applied 4 migrations to schema "PUBLIC", now at version v4 (execution time 00:00.067s) [traceId=]
+2025-11-29 13:52:43.291 [main] INFO  [o.s.o.j.p.SpringPersistenceUnitInfo] - No LoadTimeWeaver setup: ignoring JPA class transformer [traceId=]
+2025-11-29 13:52:43.446 [main] WARN  [org.hibernate.orm.deprecation] - HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default) [traceId=]
+2025-11-29 13:52:45.696 [main] INFO  [o.s.o.j.LocalContainerEntityManagerFactoryBean] - Initialized JPA EntityManagerFactory for persistence unit 'default' [traceId=]
+2025-11-29 13:52:46.594 [main] INFO  [o.s.d.j.r.query.QueryEnhancerFactory] - Hibernate is in classpath; If applicable, HQL parser will be used. [traceId=]
+2025-11-29 13:52:47.919 [main] WARN  [o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration] - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning [traceId=]
+2025-11-29 13:52:48.369 [main] INFO  [o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer] - Global AuthenticationManager configured with UserDetailsService bean with name customUserDetailsService [traceId=]
+2025-11-29 13:52:48.597 [main] DEBUG [o.s.s.web.DefaultSecurityFilterChain] - Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, CorsFilter, LogoutFilter, JwtAuthenticationFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, SessionManagementFilter, ExceptionTranslationFilter, AuthorizationFilter [traceId=]
+2025-11-29 13:52:49.148 [main] INFO  [o.s.b.a.h.H2ConsoleAutoConfiguration] - H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:catalogo' [traceId=]
+2025-11-29 13:52:49.288 [main] INFO  [o.s.b.w.e.tomcat.TomcatWebServer] - Tomcat started on port 8080 (http) with context path '/' [traceId=]
+2025-11-29 13:52:49.304 [main] INFO  [c.c.catalogo.CatalogoApplication] - Started CatalogoApplication in 17.368 seconds (process running for 18.207) [traceId=]
+2025-11-29 13:53:16.867 [http-nio-8080-exec-1] INFO  [o.a.c.c.C.[Tomcat].[localhost].[/]] - Initializing Spring DispatcherServlet 'dispatcherServlet' [traceId=]
+2025-11-29 13:53:16.868 [http-nio-8080-exec-1] INFO  [o.s.web.servlet.DispatcherServlet] - Initializing Servlet 'dispatcherServlet' [traceId=]
+2025-11-29 13:53:16.872 [http-nio-8080-exec-1] INFO  [o.s.web.servlet.DispatcherServlet] - Completed initialization in 3 ms [traceId=]
+2025-11-29 13:53:16.921 [http-nio-8080-exec-1] DEBUG [o.s.security.web.FilterChainProxy] - Securing GET /swagger-ui/index.html [traceId=]
+2025-11-29 13:53:16.940 [http-nio-8080-exec-1] DEBUG [o.s.s.w.a.AnonymousAuthenticationFilter] - Set SecurityContextHolder to anonymous SecurityContext [traceId=]
+2025-11-29 13:53:16.946 [http-nio-8080-exec-1] DEBUG [o.s.security.web.FilterChainProxy] - Secured GET /swagger-ui/index.html [traceId=]
+2025-11-29 13:53:33.747 [http-nio-8080-exec-3] DEBUG [o.s.security.web.FilterChainProxy] - Securing GET /swagger-ui/index.html [traceId=]
+2025-11-29 13:53:33.748 [http-nio-8080-exec-3] DEBUG [o.s.s.w.a.AnonymousAuthenticationFilter] - Set SecurityContextHolder to anonymous SecurityContext [traceId=]
+2025-11-29 13:53:33.748 [http-nio-8080-exec-3] DEBUG [o.s.security.web.FilterChainProxy] - Secured GET /swagger-ui/index.html [traceId=]
+2025-11-29 13:53:34.198 [http-nio-8080-exec-4] DEBUG [o.s.security.web.FilterChainProxy] - Securing GET /swagger-ui/swagger-initializer.js [traceId=]
+2025-11-29 13:53:34.200 [http-nio-8080-exec-4] DEBUG [o.s.s.w.a.AnonymousAuthenticationFilter] - Set SecurityContextHolder to anonymous SecurityContext [traceId=]
+2025-11-29 13:53:34.201 [http-nio-8080-exec-4] DEBUG [o.s.security.web.FilterChainProxy] - Secured GET /swagger-ui/swagger-initializer.js [traceId=]
+2025-11-29 13:53:34.713 [http-nio-8080-exec-5] DEBUG [o.s.security.web.FilterChainProxy] - Securing GET /v3/api-docs/swagger-config [traceId=]
+2025-11-29 13:53:34.715 [http-nio-8080-exec-5] DEBUG [o.s.s.w.a.AnonymousAuthenticationFilter] - Set SecurityContextHolder to anonymous SecurityContext [traceId=]
+2025-11-29 13:53:34.716 [http-nio-8080-exec-5] DEBUG [o.s.security.web.FilterChainProxy] - Secured GET /v3/api-docs/swagger-config [traceId=]
+2025-11-29 13:53:34.793 [http-nio-8080-exec-6] DEBUG [o.s.security.web.FilterChainProxy] - Securing GET /v3/api-docs [traceId=]
+2025-11-29 13:53:34.794 [http-nio-8080-exec-6] DEBUG [o.s.s.w.a.AnonymousAuthenticationFilter] - Set SecurityContextHolder to anonymous SecurityContext [traceId=]
+2025-11-29 13:53:34.795 [http-nio-8080-exec-6] DEBUG [o.s.security.web.FilterChainProxy] - Secured GET /v3/api-docs [traceId=]
+2025-11-29 13:53:35.619 [http-nio-8080-exec-6] INFO  [o.s.api.AbstractOpenApiResource] - Init duration for springdoc-openapi is: 802 ms [traceId=8922c6c4-2e0f-42f1-baa9-2f70311b76c5]

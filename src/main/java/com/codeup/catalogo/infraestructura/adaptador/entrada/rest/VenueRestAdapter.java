@@ -7,9 +7,12 @@ import com.codeup.catalogo.dominio.venue.puerto.entrada.CrearVenueUseCase;
 import com.codeup.catalogo.dominio.venue.puerto.entrada.EliminarVenueUseCase;
 import com.codeup.catalogo.dominio.venue.puerto.entrada.ObtenerVenueUseCase;
 import com.codeup.catalogo.infraestructura.dto.VenueDTO;
+import com.codeup.catalogo.infraestructura.dto.VenueRequestDTO;
 import com.codeup.catalogo.infraestructura.mapper.VenueMapper;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -43,8 +46,10 @@ public class VenueRestAdapter {
     }
     
     @PostMapping
-    public ResponseEntity<VenueDTO> createVenue(@RequestBody VenueDTO request) {
-        Venue venue = venueMapper.toDomain(request);
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<VenueDTO> createVenue(@Valid @RequestBody VenueRequestDTO request) {
+        VenueDTO venueDTO = new VenueDTO(null, request.getName(), request.getAddress(), request.getCapacity());
+        Venue venue = venueMapper.toDomain(venueDTO);
         Venue created = crearVenueUseCase.ejecutar(venue);
         VenueDTO createdDTO = venueMapper.toDTO(created);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdDTO);
@@ -68,14 +73,17 @@ public class VenueRestAdapter {
     }
     
     @PutMapping("/{id}")
-    public ResponseEntity<VenueDTO> updateVenue(@PathVariable Long id, @RequestBody VenueDTO request) {
-        Venue venue = venueMapper.toDomain(request);
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<VenueDTO> updateVenue(@PathVariable Long id, @Valid @RequestBody VenueRequestDTO request) {
+        VenueDTO venueDTO = new VenueDTO(id, request.getName(), request.getAddress(), request.getCapacity());
+        Venue venue = venueMapper.toDomain(venueDTO);
         Venue updated = actualizarVenueUseCase.ejecutar(id, venue);
         VenueDTO updatedDTO = venueMapper.toDTO(updated);
         return ResponseEntity.ok(updatedDTO);
     }
     
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> deleteVenue(@PathVariable Long id) {
         eliminarVenueUseCase.ejecutar(id);
         return ResponseEntity.noContent().build();
